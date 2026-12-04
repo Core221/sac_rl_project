@@ -1,0 +1,30 @@
+SAC und Optimizer -> liefert gute ergebnisse? => Joah so wie im paper auch
+
+Funktioniert actor, critic und both reset gleich gut? ==> Ähnlich gut aber hat unterschiede: bsp. critic ist über längere zeit besser als actor und both
+
+-Performance window ist ne gute sache?? ==> müssen wir noch testen (für 3 seeds)
+    ==> nochmal genau planen wie es abläuft und wie groß fenster sein soll (10 lassen oder eher kleiner)
+
+Für jetzt test mit perfwindow = 2,5,10 für both mit 3 seeds => 9 durchläufe mit 1.500.000
+
+
+Es waren grundsätzlich zwei Forschungsfragen die uns beschäftigten nachdem wir das Paper gelesen haben:
+
+1. Macht es einen Unterschied ob ich nur den Actor oder Critic resette und welcher performed am besten?
+2. Gibt es eine bessere Methode den Reset durchzuführen als random oder nach einem festen Interval?
+
+-> Zu 1 kann man grundsätzlich sagen Ja, es macht einen Unterschied aber wenn beide resettet werden erzielt man bei Ant die besten Ergebnisse
+-> Zu der Besseren Methode:
+Wir hatten die Idee dass man Performance bedingt resetten könnte, also dann wenn die Lernkurve stagniert oder in die falsche Richtung geht (Exploration nicht vorankommt). In solch einem Fall würde die Lernkurve einen Zacken aufweisen und wir wollen innerhalb dieses Zackens einen Reset durchführen, sodass das Model neue Wege explorieren kann. Die Idee ist, dass die X vorherigen Episode rewards mit den X nachfolgenden verglichen werden. Sind die X davor besser als die X danach resetten wir, da die Performance schlechter geworden ist. Ansonsten überspringen wir X Episoden und überprüfen wieder ob es eine Performanceänderung gab.
+
+TODO: Zählen wie oft resettet wurde! und als balkendiagramm anzeigen
+
+Wie sich interessanterweise herausstellte varieren die Ergebnisse stark, bei nur kleinen Änderungen des Vergleichfensters (also X). Bei X=2 und X=5 erzielten wir eine Verbesserung des Algorithmus, doch bei X=10 sah man eine deutliche Verschlechterung. Der Graph degenerierte schon zu Beginn und wird tatsächlich schlechter als die Baseline, was überaschend war da wir davon ausgingen ein höherer Wert für X hat zur Folge dass weniger oft resettet wird und der Graph höchstens so gut/schlecht wie die Baseline wird. Aus zeitlichen und computationally Gründen konnten wir der Sache leider nicht weiter nachgehen und haben den besten Wert für X gewählt um einen Vergleichsgraph.
+
+Unsere Vermutung ist jedoch, dass: 
+
+
+Weiterführende Arbeiten:
+- Reseten mit perfomance für Rainbow algorithmus (oder andere DLR Algorithmen)
+
+Am ende sagen dass die Zeit gefehlt hat die performance weiter zu untersuchen
